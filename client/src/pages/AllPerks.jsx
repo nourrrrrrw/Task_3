@@ -30,6 +30,28 @@ export default function AllPerks() {
 
 */
 
+  useEffect(()=>{
+  // const initaldata=searchQuery.map(perk=>perk.name.toLowerCase().includes(searchQuery.toLowerCase()))
+  // const perkdata=[...new Set(AllPerks)]
+  //   setSearchQuery(perkdata)
+  loadAllPerks();
+},[])
+useEffect(()=>{
+  // const autosearch=merchantFilter.map(perk=>perks.merchant)
+  //                     .filter(perk=>perk.merchant.name.toLowerCase().trim())
+  // const auto=[...new Set(autosearch)]
+  // setMerchantFilter(auto)
+  if(!loading)
+    loadAllPerks();
+},[searchQuery,merchantFilter])
+useEffect(() => {
+  const merchants = perks
+    .map(perk => perk.merchant)
+    .filter(merchant => merchant && merchant.trim());
+  
+  const unique = [...new Set(merchants)];
+  setUniqueMerchants(unique);
+}, [perks]);
   
   useEffect(() => {
     // Extract all merchant names from perks array
@@ -136,7 +158,8 @@ export default function AllPerks() {
                 type="text"
                 className="input"
                 placeholder="Enter perk name..."
-                
+                 value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)} // updates as user types
               />
               <p className="text-xs text-zinc-500 mt-1">
                 Auto-searches as you type, or press Enter / click Search
@@ -151,7 +174,8 @@ export default function AllPerks() {
               </label>
               <select
                 className="input"
-                
+                value={merchantFilter}
+                onChange={(e) => setMerchantFilter(e.target.value)} // triggers filtering
               >
                 <option value="">All Merchants</option>
                 
